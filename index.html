@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b32">
+  <title>Eight Nights of Light</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.mjs"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Eight Nights of Light home"><span class="brand-mark" aria-hidden="true">✦</span> EIGHT NIGHTS <span>OF LIGHT</span></a>
+      <span class="top-note">A LITTLE LIGHT, EVERY NIGHT <span aria-hidden="true">✦</span></span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span></span> A CELEBRATION OF LIGHT <span></span></div>
+        <h1>Let there be <em>light.</em></h1>
+        <p>Eight nights, one beautiful tradition. Gather close and watch the light grow.</p>
+      </section>
+
+      <section class="experience" aria-labelledby="menorah-title">
+        <div class="experience-top">
+          <div><p class="overline">THE FESTIVAL OF LIGHTS</p><h2 id="menorah-title">Your Hanukkah menorah</h2></div>
+          <div class="year-control" aria-label="Hanukkah year">
+            <button id="prev-year" type="button" aria-label="Previous year">‹</button>
+            <span id="year"></span>
+            <button id="next-year" type="button" aria-label="Next year">›</button>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="stage-stars" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
+          <div class="stage-caption"><span class="status-dot"></span><span id="stage-label">NIGHT ONE</span></div>
+          <svg id="menorah" viewBox="0 0 760 390" role="img" aria-labelledby="menorah-image-title menorah-image-desc">
+            <title id="menorah-image-title">Hanukkah menorah</title>
+            <desc id="menorah-image-desc"></desc>
+            <defs>
+              <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8dfa0"/><stop offset=".45" stop-color="#bd8c43"/><stop offset="1" stop-color="#f5d894"/></linearGradient>
+              <linearGradient id="wax" x1="0" x2="1"><stop stop-color="#b2c4dd"/><stop offset=".45" stop-color="#edf0e9"/><stop offset="1" stop-color="#9badc9"/></linearGradient>
+              <radialGradient id="glow"><stop stop-color="#ffc973" stop-opacity=".4"/><stop offset="1" stop-color="#ffc973" stop-opacity="0"/></radialGradient>
+            </defs>
+            <g fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round">
+              <path d="M380 299 C254 299 90 280 90 208 M380 299 C270 299 162 275 162 208 M380 299 C295 299 234 267 234 208 M380 299 C328 299 306 263 306 208"/>
+              <path d="M380 299 C506 299 670 280 670 208 M380 299 C490 299 598 275 598 208 M380 299 C465 299 526 267 526 208 M380 299 C432 299 454 263 454 208"/>
+            </g>
+            <rect x="376" y="175" width="8" height="156" rx="4" fill="url(#gold)"/>
+            <g fill="url(#gold)"><path d="M354 330h52l8 13h-68z"/><path d="M331 346q0-9 12-9h74q12 0 12 9v5h-98z"/><rect x="321" y="350" width="118" height="9" rx="4"/></g>
+            <g id="candles"></g>
+          </svg>
+          <p class="stage-foot"><span aria-hidden="true">✦</span> <span id="candle-count"></span> <span aria-hidden="true">✦</span></p>
+        </div>
+
+        <div class="selection">
+          <div class="selection-heading"><div><p class="overline">EXPLORE THE CELEBRATION</p><h3>Choose a night</h3></div><p id="date-range"></p></div>
+          <div id="nights" class="nights" role="group" aria-label="Choose a Hanukkah night"></div>
+          <div class="selection-footer"><p id="selection-description" aria-live="polite"></p><button id="today" class="today-button" type="button">Return to today <span aria-hidden="true">↗</span></button></div>
+        </div>
+      </section>
+
+      <section class="notes" aria-label="About the menorah">
+        <article><span class="note-icon" aria-hidden="true">✦</span><div><h3>A light for each night</h3><p>One more candle joins the glow each evening, until all eight shine together.</p></div></article>
+        <article><span class="note-icon shamash-icon" aria-hidden="true">✧</span><div><h3>Meet the shamash</h3><p>The raised helper candle lights the others. It shines separately and is not one of the eight.</p></div></article>
+        <article><span class="note-icon" aria-hidden="true">◷</span><div><h3>A note on timing</h3><p>Dates use the Hebrew calendar. “Today” changes at an approximate 6 p.m. in your device’s time zone, not actual local sunset or candle-lighting time.</p></div></article>
+      </section>
+    </main>
+    <footer><span>MADE FOR MOMENTS OF LIGHT</span><span>Wishing you a bright Hanukkah <span aria-hidden="true">✦</span></span></footer>
+  </div>
+</body>
+</html>

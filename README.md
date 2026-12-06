@@ -1,0 +1,27 @@
+# Eight Nights of Light
+
+An interactive Hanukkah menorah that adds one holiday candle each night. The raised shamash is shown separately and is not counted among the eight holiday candles.
+
+## Run locally
+
+No installation or build is required. With Python 3 installed, run this from the app directory:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open [http://localhost:8000/](http://localhost:8000/) in a modern browser. If serving from the parent directory instead, open `/menorah/`. Stop the server with Ctrl+C. The app uses system fallback fonts if Google Fonts cannot be reached.
+
+## Explore
+
+Select a night to see its date and candle count. Use the arrows beside the year to explore celebrations from 1900 through 2100, or select **Return to today** to restore the automatic selection. Outside Hanukkah, the app previews the first night of the upcoming celebration.
+
+Dates are calculated using the browser's Hebrew calendar. Automatic selection uses the device's local time and approximates the evening boundary as 6 p.m.; it does **not** calculate local sunset or religious candle-lighting times.
+
+## Test
+
+With Node.js installed, run from the app directory:
+
+```sh
+node --test calendar.test.mjs
+```
