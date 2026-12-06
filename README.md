@@ -8,11 +8,11 @@ An interactive 3D mosaic Hanukkah menorah that adds one holiday candle each nigh
 
 **English**
 
-![English app showing the 3D mosaic menorah with three lit holiday candles and the shamash](screenshot-en.png)
+![English app showing the 3D mosaic menorah with three lit holiday candles and the shamash](screenshot-mosaic-en.png)
 
 **עברית**
 
-![Hebrew app showing the 3D mosaic menorah with three lit holiday candles and the shamash](screenshot-he.png)
+![Hebrew app showing the 3D mosaic menorah with three lit holiday candles and the shamash](screenshot-mosaic-he.png)
 
 ## Run locally
 
