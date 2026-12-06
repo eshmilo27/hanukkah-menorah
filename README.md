@@ -2,6 +2,8 @@
 
 An interactive Hanukkah menorah that adds one holiday candle each night. The raised shamash is shown separately and is not counted among the eight holiday candles.
 
+[![Open the app](https://img.shields.io/badge/Open%20the%20app-Eight%20Nights%20of%20Light-1b2942?style=for-the-badge)](https://eshmilo27.github.io/hanukkah-menorah/)
+
 ## Screenshots
 
 **English**
