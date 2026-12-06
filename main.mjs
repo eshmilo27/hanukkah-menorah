@@ -1,10 +1,9 @@
 import { currentNight, defaultYear, nightDate } from './calendar.mjs';
+import { formatDate, getMessages } from './i18n.mjs';
 
 const $ = selector => document.querySelector(selector);
 const svgNS = 'http://www.w3.org/2000/svg';
-const dateFormat = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-const longDateFormat = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const names = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT'];
+let language = 'en';
 let year = defaultYear(new Date());
 let selectedNight = currentNight(new Date(), year) ?? 1;
 let followingToday = true;
@@ -34,20 +33,21 @@ function renderCandles() {
     group.append(svgElement('rect', { x: x - 8, y: top, width: 16, height: shamash ? 79 : 85, rx: 4, fill: shamash ? 'url(#gold)' : 'url(#wax)' }));
     group.append(svgElement('path', { d: `M${x - 15} ${shamash ? 165 : 208} h30 l-5 10 h-20z`, fill: 'url(#gold)' }));
   });
-  $('#menorah-image-desc').textContent = `${selectedNight} of eight holiday candles lit, plus the raised shamash helper candle.`;
+  $('#menorah-image-desc').textContent = getMessages(language).description(selectedNight);
 }
 
 function render() {
+  const text = getMessages(language);
   const actualNight = currentNight(new Date(), year);
   displayedCurrentNight = actualNight;
   $('#year').textContent = year;
   $('#prev-year').disabled = year <= 1900;
   $('#next-year').disabled = year >= 2100;
-  $('#stage-label').textContent = `NIGHT ${names[selectedNight - 1]}`;
-  $('#candle-count').textContent = `${selectedNight} ${selectedNight === 1 ? 'CANDLE' : 'CANDLES'} + THE SHAMASH`;
-  $('#date-range').textContent = `${dateFormat.format(nightDate(year, 1))} – ${dateFormat.format(nightDate(year, 8))}, ${year}`;
-  const context = actualNight === selectedNight ? ' · Today’s approximate night' : followingToday ? ' · Upcoming celebration preview' : '';
-  $('#selection-description').textContent = `${longDateFormat.format(nightDate(year, selectedNight))} evening${context}`;
+  $('#stage-label').textContent = text.stage(selectedNight);
+  $('#candle-count').textContent = text.count(selectedNight);
+  $('#date-range').textContent = text.range(formatDate(language, nightDate(year, 1)), formatDate(language, nightDate(year, 8)), year);
+  const context = actualNight === selectedNight ? ` · ${text.today}` : followingToday ? ` · ${text.upcoming}` : '';
+  $('#selection-description').textContent = `${text.evening(formatDate(language, nightDate(year, selectedNight), true))}${context}`;
   const nights = $('#nights');
   nights.replaceChildren();
   for (let night = 1; night <= 8; night++) {
@@ -55,11 +55,11 @@ function render() {
     button.type = 'button';
     button.className = 'night';
     button.setAttribute('aria-pressed', String(night === selectedNight));
-    button.setAttribute('aria-label', `Night ${night}, ${longDateFormat.format(nightDate(year, night))} evening`);
+    button.setAttribute('aria-label', text.nightLabel(night, formatDate(language, nightDate(year, night), true)));
     const number = document.createElement('span');
     number.textContent = String(night).padStart(2, '0');
     const date = document.createElement('small');
-    date.textContent = dateFormat.format(nightDate(year, night));
+    date.textContent = formatDate(language, nightDate(year, night));
     button.append(number, date);
     button.addEventListener('click', () => { selectedNight = night; followingToday = false; render(); $('#nights').children[night - 1].focus(); });
     nights.append(button);
@@ -80,6 +80,21 @@ for (const [selector, delta] of [['#prev-year', -1], ['#next-year', 1]]) {
   $(selector).addEventListener('click', () => { year += delta; followingToday = false; render(); });
 }
 $('#today').addEventListener('click', selectToday);
+$('#language').addEventListener('change', event => {
+  language = event.target.value;
+  const text = getMessages(language);
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'he' ? 'rtl' : 'ltr';
+  document.title = text.title;
+  document.querySelectorAll('[data-i18n]').forEach(element => {
+    element.textContent = text[element.dataset.i18n];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(element => {
+    element.setAttribute('aria-label', text[element.dataset.i18nAria]);
+  });
+  $('#language').setAttribute('aria-label', text.language);
+  render();
+});
 // Refresh the automatic selection if the page remains open across the boundary.
 setInterval(() => {
   const now = new Date();

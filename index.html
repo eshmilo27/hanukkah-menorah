@@ -11,24 +11,25 @@
 <body>
   <div class="page">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="Eight Nights of Light home"><span class="brand-mark" aria-hidden="true">✦</span> EIGHT NIGHTS <span>OF LIGHT</span></a>
-      <span class="top-note">A LITTLE LIGHT, EVERY NIGHT <span aria-hidden="true">✦</span></span>
+      <a class="brand" href="./" data-i18n-aria="home" aria-label="Eight Nights of Light home"><span class="brand-mark" aria-hidden="true">✦</span> <span data-i18n="brand">EIGHT NIGHTS OF LIGHT</span></a>
+      <span class="top-note"><span data-i18n="topNote">A LITTLE LIGHT, EVERY NIGHT</span> <span aria-hidden="true">✦</span></span>
+      <label class="language-control"><span data-i18n="language">Language</span><select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="he" lang="he">עברית</option></select></label>
     </header>
 
     <main>
       <section class="intro">
-        <div class="eyebrow"><span></span> A CELEBRATION OF LIGHT <span></span></div>
-        <h1>Let there be <em>light.</em></h1>
-        <p>Eight nights, one beautiful tradition. Gather close and watch the light grow.</p>
+        <div class="eyebrow"><span></span> <span data-i18n="eyebrow">A CELEBRATION OF LIGHT</span> <span></span></div>
+        <h1><span data-i18n="headline">Let there be</span> <em data-i18n="headlineEm">light.</em></h1>
+        <p data-i18n="intro">Eight nights, one beautiful tradition. Gather close and watch the light grow.</p>
       </section>
 
       <section class="experience" aria-labelledby="menorah-title">
         <div class="experience-top">
-          <div><p class="overline">THE FESTIVAL OF LIGHTS</p><h2 id="menorah-title">Your Hanukkah menorah</h2></div>
-          <div class="year-control" aria-label="Hanukkah year">
-            <button id="prev-year" type="button" aria-label="Previous year">‹</button>
+          <div><p class="overline" data-i18n="festival">THE FESTIVAL OF LIGHTS</p><h2 id="menorah-title" data-i18n="menorahTitle">Your Hanukkah menorah</h2></div>
+          <div class="year-control" data-i18n-aria="yearLabel" aria-label="Hanukkah year">
+            <button id="prev-year" type="button" data-i18n-aria="previousYear" aria-label="Previous year">‹</button>
             <span id="year"></span>
-            <button id="next-year" type="button" aria-label="Next year">›</button>
+            <button id="next-year" type="button" data-i18n-aria="nextYear" aria-label="Next year">›</button>
           </div>
         </div>
 
@@ -36,7 +37,7 @@
           <div class="stage-stars" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
           <div class="stage-caption"><span class="status-dot"></span><span id="stage-label">NIGHT ONE</span></div>
           <svg id="menorah" viewBox="0 0 760 390" role="img" aria-labelledby="menorah-image-title menorah-image-desc">
-            <title id="menorah-image-title">Hanukkah menorah</title>
+            <title id="menorah-image-title" data-i18n="imageTitle">Hanukkah menorah</title>
             <desc id="menorah-image-desc"></desc>
             <defs>
               <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8dfa0"/><stop offset=".45" stop-color="#bd8c43"/><stop offset="1" stop-color="#f5d894"/></linearGradient>
@@ -55,19 +56,19 @@
         </div>
 
         <div class="selection">
-          <div class="selection-heading"><div><p class="overline">EXPLORE THE CELEBRATION</p><h3>Choose a night</h3></div><p id="date-range"></p></div>
-          <div id="nights" class="nights" role="group" aria-label="Choose a Hanukkah night"></div>
-          <div class="selection-footer"><p id="selection-description" aria-live="polite"></p><button id="today" class="today-button" type="button">Return to today <span aria-hidden="true">↗</span></button></div>
+          <div class="selection-heading"><div><p class="overline" data-i18n="explore">EXPLORE THE CELEBRATION</p><h3 data-i18n="chooseNight">Choose a night</h3></div><p id="date-range"></p></div>
+          <div id="nights" class="nights" role="group" data-i18n-aria="chooseNightLabel" aria-label="Choose a Hanukkah night"></div>
+          <div class="selection-footer"><p id="selection-description" aria-live="polite"></p><button id="today" class="today-button" type="button"><span data-i18n="returnToday">Return to today</span> <span aria-hidden="true">↗</span></button></div>
         </div>
       </section>
 
-      <section class="notes" aria-label="About the menorah">
-        <article><span class="note-icon" aria-hidden="true">✦</span><div><h3>A light for each night</h3><p>One more candle joins the glow each evening, until all eight shine together.</p></div></article>
-        <article><span class="note-icon shamash-icon" aria-hidden="true">✧</span><div><h3>Meet the shamash</h3><p>The raised helper candle lights the others. It shines separately and is not one of the eight.</p></div></article>
-        <article><span class="note-icon" aria-hidden="true">◷</span><div><h3>A note on timing</h3><p>Dates use the Hebrew calendar. “Today” changes at an approximate 6 p.m. in your device’s time zone, not actual local sunset or candle-lighting time.</p></div></article>
+      <section class="notes" data-i18n-aria="aboutLabel" aria-label="About the menorah">
+        <article><span class="note-icon" aria-hidden="true">✦</span><div><h3 data-i18n="lightHeading">A light for each night</h3><p data-i18n="lightText">One more candle joins the glow each evening, until all eight shine together.</p></div></article>
+        <article><span class="note-icon shamash-icon" aria-hidden="true">✧</span><div><h3 data-i18n="shamashHeading">Meet the shamash</h3><p data-i18n="shamashText">The raised helper candle lights the others. It shines separately and is not one of the eight.</p></div></article>
+        <article><span class="note-icon" aria-hidden="true">◷</span><div><h3 data-i18n="timingHeading">A note on timing</h3><p data-i18n="timingText">Dates use the Hebrew calendar. “Today” changes at an approximate 6 p.m. in your device’s time zone, not actual local sunset or candle-lighting time.</p></div></article>
       </section>
     </main>
-    <footer><span>MADE FOR MOMENTS OF LIGHT</span><span>Wishing you a bright Hanukkah <span aria-hidden="true">✦</span></span></footer>
+    <footer><span data-i18n="footerLabel">MADE FOR MOMENTS OF LIGHT</span><span><span data-i18n="footerWish">Wishing you a bright Hanukkah</span> <span aria-hidden="true">✦</span></span></footer>
   </div>
 </body>
 </html>

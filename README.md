@@ -2,7 +2,15 @@
 
 An interactive Hanukkah menorah that adds one holiday candle each night. The raised shamash is shown separately and is not counted among the eight holiday candles.
 
-![Eight Nights of Light app showing the menorah on the third night of Hanukkah](screenshot.png)
+## Screenshots
+
+**English**
+
+![English app showing the menorah on the third night of Hanukkah](screenshot-en.png)
+
+**עברית**
+
+![Hebrew app showing the menorah on the third night of Hanukkah](screenshot-he.png)
 
 ## Run locally
 
@@ -16,7 +24,7 @@ Open [http://localhost:8000/](http://localhost:8000/) in a modern browser. If se
 
 ## Explore
 
-Select a night to see its date and candle count. Use the arrows beside the year to explore celebrations from 1900 through 2100, or select **Return to today** to restore the automatic selection. Outside Hanukkah, the app previews the first night of the upcoming celebration.
+Choose English or עברית using the language selector. Hebrew mode translates the interface, dates, and accessibility labels and uses a right-to-left layout. Select a night to see its date and candle count. Use the arrows beside the year to explore celebrations from 1900 through 2100, or select **Return to today** to restore the automatic selection. Outside Hanukkah, the app previews the first night of the upcoming celebration.
 
 Dates are calculated using the browser's Hebrew calendar. Automatic selection uses the device's local time and approximates the evening boundary as 6 p.m.; it does **not** calculate local sunset or religious candle-lighting times.
 
@@ -25,5 +33,5 @@ Dates are calculated using the browser's Hebrew calendar. Automatic selection us
 With Node.js installed, run from the app directory:
 
 ```sh
-node --test calendar.test.mjs
+node --test calendar.test.mjs i18n.test.mjs
 ```
