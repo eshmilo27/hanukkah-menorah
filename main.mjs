@@ -1,39 +1,50 @@
 import { currentNight, defaultYear, nightDate } from './calendar.mjs';
 import { formatDate, getMessages } from './i18n.mjs';
+import { candleStates } from './candles.mjs';
 
 const $ = selector => document.querySelector(selector);
-const svgNS = 'http://www.w3.org/2000/svg';
 let language = 'en';
 let year = defaultYear(new Date());
 let selectedNight = currentNight(new Date(), year) ?? 1;
 let followingToday = true;
 let displayedCurrentNight;
 
-function svgElement(name, attributes) {
-  const element = document.createElementNS(svgNS, name);
-  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
-  return element;
-}
-
 function renderCandles() {
-  const group = $('#candles');
-  group.replaceChildren();
-  const positions = [90, 162, 234, 306, 380, 454, 526, 598, 670];
-  positions.forEach((x, index) => {
-    const shamash = index === 4;
-    const holidayPosition = index < 4 ? 8 - index : 9 - index;
-    const lit = shamash || holidayPosition <= selectedNight;
+  const group3d = $('#candles-3d');
+  group3d.replaceChildren();
+  candleStates(selectedNight).forEach(({ x, shamash, lit }) => {
     const top = shamash ? 86 : 123;
-    if (lit) {
-      group.append(svgElement('circle', { cx: x, cy: top - 19, r: 44, fill: 'url(#glow)' }));
-      group.append(svgElement('path', { d: `M${x} ${top - 35} C${x - 11} ${top - 22} ${x - 9} ${top - 12} ${x} ${top - 10} C${x + 9} ${top - 12} ${x + 11} ${top - 22} ${x} ${top - 35}Z`, fill: '#f5b75c' }));
-      group.append(svgElement('path', { d: `M${x} ${top - 25} C${x - 5} ${top - 17} ${x - 4} ${top - 12} ${x} ${top - 11} C${x + 4} ${top - 12} ${x + 5} ${top - 17} ${x} ${top - 25}Z`, fill: '#fff2bd' }));
+    const candle = document.createElement('div');
+    candle.className = `candle-3d${shamash ? ' shamash-3d' : ''}`;
+    candle.style.left = `${x / 760 * 100}%`;
+    candle.style.top = `${top / 390 * 100}%`;
+    candle.dataset.lit = String(lit);
+    candle.dataset.shamash = String(shamash);
+    const wax = document.createElement('div');
+    wax.className = 'wax-3d';
+    for (let face = 0; face < 12; face++) {
+      const side = document.createElement('span');
+      side.className = 'wax-face';
+      side.style.setProperty('--face', face);
+      wax.append(side);
     }
-    group.append(svgElement('path', { d: `M${x} ${top - 10}v9`, stroke: '#4b3b38', 'stroke-width': 2 }));
-    group.append(svgElement('rect', { x: x - 8, y: top, width: 16, height: shamash ? 79 : 85, rx: 4, fill: shamash ? 'url(#gold)' : 'url(#wax)' }));
-    group.append(svgElement('path', { d: `M${x - 15} ${shamash ? 165 : 208} h30 l-5 10 h-20z`, fill: 'url(#gold)' }));
+    const cap = document.createElement('span');
+    cap.className = 'wax-cap';
+    wax.append(cap);
+    const holder = document.createElement('span');
+    holder.className = 'holder-3d';
+    const wick = document.createElement('span');
+    wick.className = 'wick-3d';
+    candle.append(holder, wax, wick);
+    if (lit) {
+      const flame = document.createElement('span');
+      flame.className = 'flame-3d';
+      candle.append(flame);
+    }
+    group3d.append(candle);
   });
-  $('#menorah-image-desc').textContent = getMessages(language).description(selectedNight);
+  const text = getMessages(language);
+  $('#menorah-3d').setAttribute('aria-label', `${text.imageTitle}. ${text.description(selectedNight)}`);
 }
 
 function render() {

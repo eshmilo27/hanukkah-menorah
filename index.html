@@ -36,22 +36,45 @@
         <div class="stage">
           <div class="stage-stars" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
           <div class="stage-caption"><span class="status-dot"></span><span id="stage-label">NIGHT ONE</span></div>
-          <svg id="menorah" viewBox="0 0 760 390" role="img" aria-labelledby="menorah-image-title menorah-image-desc">
-            <title id="menorah-image-title" data-i18n="imageTitle">Hanukkah menorah</title>
-            <desc id="menorah-image-desc"></desc>
-            <defs>
-              <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8dfa0"/><stop offset=".45" stop-color="#bd8c43"/><stop offset="1" stop-color="#f5d894"/></linearGradient>
-              <linearGradient id="wax" x1="0" x2="1"><stop stop-color="#b2c4dd"/><stop offset=".45" stop-color="#edf0e9"/><stop offset="1" stop-color="#9badc9"/></linearGradient>
-              <radialGradient id="glow"><stop stop-color="#ffc973" stop-opacity=".4"/><stop offset="1" stop-color="#ffc973" stop-opacity="0"/></radialGradient>
-            </defs>
-            <g fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round">
-              <path d="M380 299 C254 299 90 280 90 208 M380 299 C270 299 162 275 162 208 M380 299 C295 299 234 267 234 208 M380 299 C328 299 306 263 306 208"/>
-              <path d="M380 299 C506 299 670 280 670 208 M380 299 C490 299 598 275 598 208 M380 299 C465 299 526 267 526 208 M380 299 C432 299 454 263 454 208"/>
-            </g>
-            <rect x="376" y="175" width="8" height="156" rx="4" fill="url(#gold)"/>
-            <g fill="url(#gold)"><path d="M354 330h52l8 13h-68z"/><path d="M331 346q0-9 12-9h74q12 0 12 9v5h-98z"/><rect x="321" y="350" width="118" height="9" rx="4"/></g>
-            <g id="candles"></g>
-          </svg>
+          <div id="menorah-3d" class="menorah-3d" role="img" aria-label="Hanukkah menorah">
+            <div class="scene-3d" aria-hidden="true">
+              <svg class="arms-3d" viewBox="0 0 760 390" aria-hidden="true">
+                <defs>
+                  <linearGradient id="silver-3d"><stop stop-color="#65727f"/><stop offset=".16" stop-color="#f6fbff"/><stop offset=".32" stop-color="#a1adba"/><stop offset=".52" stop-color="#fff"/><stop offset=".72" stop-color="#8b99a7"/><stop offset=".88" stop-color="#edf6ff"/><stop offset="1" stop-color="#536171"/></linearGradient>
+                  <linearGradient id="silver-base-3d" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8fcff"/><stop offset=".35" stop-color="#9aa7b4"/><stop offset=".6" stop-color="#f1f8ff"/><stop offset=".8" stop-color="#657381"/><stop offset="1" stop-color="#d8e4ed"/></linearGradient>
+                  <path id="arm-outer" d="M90 228 C90 303 209 336 380 336 C551 336 670 303 670 228"/>
+                  <path id="arm-middle-outer" d="M162 228 C162 283 251 310 380 310 C509 310 598 283 598 228"/>
+                  <path id="arm-inner" d="M234 228 C234 264 293 284 380 284 C467 284 526 264 526 228"/>
+                </defs>
+                <g fill="none" stroke="url(#silver-3d)" stroke-width="18" stroke-linecap="butt">
+                  <use href="#arm-outer"/><use href="#arm-middle-outer"/><use href="#arm-inner"/>
+                </g>
+                <g fill="none" stroke="#153656" stroke-width="14">
+                  <use href="#arm-outer"/><use href="#arm-middle-outer"/><use href="#arm-inner"/>
+                </g>
+                <g fill="none" stroke="#2478b4" stroke-width="13" stroke-dasharray="16 22">
+                  <use href="#arm-outer"/><use href="#arm-middle-outer"/><use href="#arm-inner"/>
+                </g>
+                <g fill="none" stroke="#85d2cf" stroke-width="13" stroke-dasharray="16 22" stroke-dashoffset="19">
+                  <use href="#arm-outer"/><use href="#arm-middle-outer"/><use href="#arm-inner"/>
+                </g>
+                <path d="M372 185 H388 V228 H372Z" fill="url(#silver-3d)"/>
+                <rect x="72" y="224" width="616" height="8" rx="4" fill="url(#silver-base-3d)"/>
+                <path d="M375 283 Q380 293 385 283 M375 309 Q380 319 385 309" fill="none" stroke="url(#silver-3d)" stroke-width="12"/>
+                <g fill="none" stroke="url(#silver-3d)" stroke-width="6" stroke-linejoin="round">
+                  <path d="M380 235 L410 275 H350 Z"/>
+                  <path d="M380 282 L350 242 H410 Z"/>
+                </g>
+                <g fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round" opacity=".75">
+                  <path d="M380 235 L410 275 H350 Z"/>
+                  <path d="M380 282 L350 242 H410 Z"/>
+                </g>
+                <path d="M305 375 Q380 307 455 375 L442 375 Q380 325 318 375Z" fill="url(#silver-3d)" stroke="#d4e5ef" stroke-width="1"/>
+                <path d="M310 372 Q380 311 450 372" fill="none" stroke="#f5fbff" stroke-width="2" opacity=".8"/>
+              </svg>
+              <div id="candles-3d"></div>
+            </div>
+          </div>
           <p class="stage-foot"><span aria-hidden="true">✦</span> <span id="candle-count"></span> <span aria-hidden="true">✦</span></p>
         </div>
 
