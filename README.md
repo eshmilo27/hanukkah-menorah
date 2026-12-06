@@ -2,6 +2,8 @@
 
 An interactive Hanukkah menorah that adds one holiday candle each night. The raised shamash is shown separately and is not counted among the eight holiday candles.
 
+![Eight Nights of Light app showing the menorah on the third night of Hanukkah](screenshot.png)
+
 ## Run locally
 
 No installation or build is required. With Python 3 installed, run this from the app directory:
